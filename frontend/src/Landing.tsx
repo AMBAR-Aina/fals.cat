@@ -1,4 +1,4 @@
-import { Minus, Newspaper, Play, Plus, Search } from "lucide-react";
+import { Newspaper, Play, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import dotWaveformOnDark from "../../Brand/graphics/svg/falc-dot-waveform-on-dark.svg";
 import halftoneCorner from "../../Brand/graphics/svg/falc-halftone-corner.svg";
@@ -99,9 +99,13 @@ function Hero() {
         <p className="relative mt-4 max-w-[520px] text-[15px] leading-[23px] text-grey">
           {hero.sub}
         </p>
+        <p className="relative mt-3 text-[14px] font-medium text-grey">
+          Aquesta web mostra la demo del projecte. L’aplicació i la verificació
+          en directe no estan disponibles.
+        </p>
         <div className="relative mt-6 flex flex-wrap justify-center gap-3">
           <ButtonLink href="#com-funciona" icon={Play} tone="secondary">
-            {hero.secondaryCta}
+            Veure com funcionava
           </ButtonLink>
         </div>
         <ul className="relative mt-16 flex flex-col items-center gap-8 lg:static lg:mt-0">
@@ -436,55 +440,6 @@ function Sources() {
   );
 }
 
-function Faq() {
-  const { faq } = copy;
-  return (
-    <section
-      aria-labelledby="preguntes"
-      className={`${pageGutter} flex flex-col gap-12 py-20 md:py-[120px] lg:flex-row lg:gap-20`}
-    >
-      <div className="flex flex-col gap-6 lg:w-[420px] lg:shrink-0">
-        <SectionHeader eyebrow={faq.eyebrow} id="preguntes" title={faq.title} />
-        <p className="text-base leading-[24px] text-grey">{faq.text}</p>
-      </div>
-      <ul className="flex-1 border-t border-line">
-        {faq.items.map((item) => (
-          <li className="border-b border-line" key={item.question}>
-            {item.answer === null ? (
-              <p className="py-6 font-display text-2xl font-bold tracking-[-0.6px]">
-                {item.question}
-              </p>
-            ) : (
-              <details className="group" open={item.open}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
-                  <span className="font-display text-2xl font-bold tracking-[-0.6px]">
-                    {item.question}
-                  </span>
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink group-open:border-ampolla group-open:bg-ampolla group-open:text-white">
-                    <Plus
-                      aria-hidden="true"
-                      className="group-open:hidden"
-                      size={18}
-                    />
-                    <Minus
-                      aria-hidden="true"
-                      className="hidden group-open:block"
-                      size={18}
-                    />
-                  </span>
-                </summary>
-                <p className="max-w-[720px] pb-6 text-base leading-[24px] text-grey">
-                  {item.answer}
-                </p>
-              </details>
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 function FinalCta() {
   const { finalCta } = copy;
   return (
@@ -537,7 +492,7 @@ function Footer() {
                         className="transition-colors hover:text-white"
                         href={footerLinkTargets[link]}
                       >
-                        {link === "App" ? "Privacitat" : link}
+                        {link === "App" ? "Privacitat de l’aplicació" : link}
                       </a>
                     </li>
                   ))}
@@ -564,7 +519,6 @@ export function Landing() {
         <HowItWorks />
         <Verdicts />
         <Sources />
-        <Faq />
         <FinalCta />
       </main>
       <Footer />
