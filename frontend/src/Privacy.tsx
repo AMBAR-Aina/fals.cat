@@ -1,5 +1,7 @@
 import symbolOnLight from "../../Brand/logo/symbol/svg/falc-symbol-on-light.svg";
 
+const isPages = import.meta.env.MODE === "pages";
+
 const sections = [
   {
     title: "Què recollim",
@@ -26,15 +28,20 @@ const sections = [
 export function Privacy() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-16">
-      <a href="/">
+      <a href={isPages ? "../" : "/"}>
         <img alt="Falç" className="h-10" src={symbolOnLight} />
       </a>
       <h1 className="mt-10 font-display text-[30px]/[34px] font-bold tracking-[-0.9px]">
-        Privacitat
+        {isPages ? "Privacitat de l’aplicació" : "Privacitat"}
       </h1>
       <p className="mt-3 text-[15px]/[22px] text-grey">
         Darrera actualització: 12 de desembre de 2026
       </p>
+      {isPages && (
+        <p className="mt-3 text-[15px]/[22px] text-grey">
+          Aquesta política correspon a l’aplicació Falç, no a la web de la demo.
+        </p>
+      )}
       {sections.map((section) => (
         <section className="mt-10" key={section.title}>
           <h2 className="font-display text-[20px]/[26px] font-bold">
