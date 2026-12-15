@@ -24,6 +24,8 @@ import {
 import { copy, type FooterLink } from "./landingCopy";
 import { TesterInvite } from "./TesterInvite";
 
+const isPages = import.meta.env.MODE === "pages";
+
 const androidUrl =
   "https://github.com/AMBAR-Aina/AinaHack2026/releases/download/android/Fals.apk";
 const navTargets = ["#com-funciona", "#fonts"];
@@ -55,7 +57,7 @@ const contrastStepSources = [
 function Nav() {
   return (
     <header className={`${pageGutter} flex items-center gap-8 py-[22px]`}>
-      <a href="/">
+      <a href={isPages ? "./" : "/"}>
         <img alt="Falç" className="h-10 w-auto" src={wordmarkOnLight} />
       </a>
       <nav aria-label="Principal" className="ml-auto hidden md:block">
@@ -69,11 +71,13 @@ function Nav() {
           ))}
         </ul>
       </nav>
-      <div className="ml-auto flex items-center gap-2.5 md:ml-0">
-        <ButtonLink href="#descarrega" icon={Download} tone="primary">
-          {copy.nav.cta}
-        </ButtonLink>
-      </div>
+      {!isPages && (
+        <div className="ml-auto flex items-center gap-2.5 md:ml-0">
+          <ButtonLink href="#descarrega" icon={Download} tone="primary">
+            {copy.nav.cta}
+          </ButtonLink>
+        </div>
+      )}
     </header>
   );
 }
@@ -121,10 +125,16 @@ function Hero() {
         <p className="relative mt-4 max-w-[520px] text-[15px] leading-[23px] text-grey">
           {hero.sub}
         </p>
+        {isPages && (
+          <p className="relative mt-3 text-[14px] font-medium text-grey">
+            Aquesta web mostra la demo del projecte. L’aplicació i la
+            verificació en directe no estan disponibles.
+          </p>
+        )}
         <div className="relative mt-6 flex flex-wrap justify-center gap-3">
-          <DownloadButtons tone="primary" />
+          {!isPages && <DownloadButtons tone="primary" />}
           <ButtonLink href="#com-funciona" icon={Play} tone="secondary">
-            {hero.secondaryCta}
+            {isPages ? "Veure com funcionava" : hero.secondaryCta}
           </ButtonLink>
         </div>
         <ul className="relative mt-16 flex flex-col items-center gap-8 lg:static lg:mt-0">
@@ -528,9 +538,11 @@ function FinalCta() {
         >
           {finalCta.title}
         </h2>
-        <div className="flex flex-wrap justify-center gap-3">
-          <DownloadButtons tone="ink" />
-        </div>
+        {!isPages && (
+          <div className="flex flex-wrap justify-center gap-3">
+            <DownloadButtons tone="ink" />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -561,9 +573,15 @@ function Footer() {
                     <li key={link}>
                       <a
                         className="transition-colors hover:text-white"
-                        href={footerLinkTargets[link]}
+                        href={
+                          isPages && link === "App"
+                            ? "./privacitat/"
+                            : footerLinkTargets[link]
+                        }
                       >
-                        {link}
+                        {isPages && link === "App"
+                          ? "Privacitat de l’aplicació"
+                          : link}
                       </a>
                     </li>
                   ))}
@@ -590,7 +608,7 @@ export function Landing() {
         <HowItWorks />
         <Verdicts />
         <Sources />
-        <Faq />
+        {!isPages && <Faq />}
         <FinalCta />
       </main>
       <Footer />
